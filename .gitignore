@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.pt
+*.ts
+*.onnx
+data/
+.photosq/
+dist/
+build/
+*.egg-info/

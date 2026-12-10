@@ -1,0 +1,21 @@
+paths:
+  db: photosq.db
+
+models:
+  detector: yoloe-26s-seg-pf.pt
+  detector_prompted: yoloe-26s-seg.pt
+  clip_model: ViT-B-16-SigLIP2
+  clip_pretrained: webli
+  embed_dim: 768
+
+thresholds:
+  det_conf: 0.25
+  verify_conf: 0.30
+  topk_candidates: 200
+  ocr_min_score: 0.5
+  verify_top: 30
+
+weights:
+  w_object: 0.45
+  w_scene: 0.35
+  w_text: 0.20

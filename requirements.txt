@@ -1,0 +1,14 @@
+ultralytics>=8.4.0
+open_clip_torch>=2.26.0
+torch>=2.2.0
+timm>=1.0.0
+rapidocr>=2.0.0
+onnxruntime>=1.17.0
+sqlite-vec>=0.1.6
+pillow>=10.0.0
+python-dateutil>=2.9.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+numpy>=1.26.0
+tqdm>=4.66.0
+pyyaml>=6.0
