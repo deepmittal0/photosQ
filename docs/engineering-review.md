@@ -25,7 +25,7 @@ ruff check photosq tests scripts
 python -m pytest -q
 python scripts/benchmark_local.py --assets 5000
 # Optional, with AI dependencies and cached models:
-python scripts/smoke_ai.py --with-verify
+python scripts/smoke_ai.py "/path/to/your/photos" --query "dog" --with-verify
 ```
 
 On one Linux run with 5,000 synthetic files, the unchanged rescan took 37 ms and hashed zero files. One selective filename query took 1.42 ms median over seven warm runs and checked one source file. These are model-free microbenchmarks, not claims about end-to-end latency on a real library. The six-photo live-model test measures behavior, not general accuracy. Browser verification covers search evidence, navigation and loading another page; a larger synthetic fixture tests recoverable pagination failures.
