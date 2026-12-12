@@ -3,8 +3,6 @@ import re
 from photosq.search import dates
 
 _NUM = {
-    "a": 1,
-    "an": 1,
     "one": 1,
     "two": 2,
     "three": 3,
@@ -63,7 +61,7 @@ def parse(q: str) -> dict:
     subject = dates.without_dates(unquoted) if date_range else unquoted
 
     count, objects = None, []
-    m = re.search(r"\b(a|an|one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+([a-z]+)\b", subject)
+    m = re.search(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+([a-z]+)\b", subject)
     if m and m.group(2) not in _STOP and m.group(2) not in dates.MONTHS and m.group(2) not in _TIME_WORDS:
         tok = m.group(1)
         count = _NUM.get(tok) or (int(tok) if tok.isdigit() else None)

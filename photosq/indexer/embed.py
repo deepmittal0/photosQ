@@ -17,11 +17,12 @@ def _load():
     if _model is None:
         import open_clip
 
-        _model, _, _preprocess = open_clip.create_model_and_transforms(
+        tokenizer = open_clip.get_tokenizer(CFG.models.clip_model)
+        model, _, preprocess = open_clip.create_model_and_transforms(
             CFG.models.clip_model, pretrained=CFG.models.clip_pretrained
         )
-        _model.eval()
-        _tokenizer = open_clip.get_tokenizer(CFG.models.clip_model)
+        model.eval()
+        _model, _preprocess, _tokenizer = model, preprocess, tokenizer
     return _model, _preprocess, _tokenizer
 
 

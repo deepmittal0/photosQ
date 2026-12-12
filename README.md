@@ -11,7 +11,7 @@ A local photo gallery that lets you search by filename and capture date out of t
 
 <p align="center"><img src="docs/ui.png" width="960" alt="The running photosQ gallery showing four synthetic demo photos"></p>
 
-[**Watch the 11-second live walkthrough (MP4)**](docs/photosq-walkthrough.mp4) · [About the demo media](docs/demo-media.md)
+[**Watch the live gallery walkthrough (MP4)**](docs/photosq-walkthrough.mp4) · [**Watch OCR and object detection (MP4)**](docs/photosq-ai-search.mp4) · [About the demo media](docs/demo-media.md)
 
 <details>
 <summary>Play the animated preview</summary>
@@ -44,7 +44,7 @@ Open **http://127.0.0.1:8000**. Try `tram`, `2025-07`, or `2024-08-22`. The six 
 | `red tram at night` | SigLIP2 scene embeddings; EXIF time filters where applicable | AI index and `serve --ai` |
 | `"NIGHT MARKET"` | RapidOCR indexed with SQLite FTS5 | AI index |
 
-The full-screen photo viewer can show boxes for matching stored detector labels. Capture-date filters do not guess from filesystem modification times when EXIF is missing. For best results with a novel object phrase use the optional verification step:
+The full-screen photo viewer can show boxes for matching stored detector labels. Capture-date filters do not guess from filesystem modification times when EXIF is missing. To enable the core AI engines:
 
 ```bash
 python -m pip install -e '.[ai]'
@@ -54,11 +54,11 @@ photosq serve --ai
 
 # In a separate terminal:
 photosq query "golden retriever" --ai
-photosq query "golden retriever" --verify
+photosq query '"NIGHT MARKET"'
 photosq stats
 ```
 
-The first model setup downloads weights. Keep those weights and model caches on the same machine. Keep the same working directory when using downloaded YOLOE checkpoints, or configure their paths explicitly. After setup the app can process photos locally without sending them to a hosted service. CPU indexing can be slow on large collections. HEIC is not supported by the standard install; convert it first.
+The first model setup downloads weights and tokenizers; allow roughly 2 GB for the model cache, plus space for Python dependencies. Keep those weights and model caches on the same machine. Keep the same working directory when using downloaded YOLOE checkpoints, or configure their paths explicitly. After setup the app can process photos locally without sending them to a hosted service. CPU indexing can be slow on large collections. HEIC is not supported by the standard install; convert it first.
 
 ~~~mermaid
 flowchart LR
@@ -71,6 +71,18 @@ flowchart LR
     G --> E
     G --> H[Local gallery]
 ~~~
+
+## Optional phrase verification
+
+The standard AI setup doesn't install the extra tokenizer used to check custom object phrases. To enable it, install the [Ultralytics CLIP fork](https://github.com/ultralytics/CLIP) and warm the extra text encoder while online:
+
+```bash
+python -m pip install "clip @ git+https://github.com/ultralytics/CLIP.git@7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40"
+python scripts/download_models.py --with-verify
+photosq query "golden retriever" --verify
+```
+
+If your setup downloads through a SOCKS proxy, install `httpx[socks]` first. None of these extras is required for the model-free gallery.
 
 ## Configuration and Docker
 
@@ -91,6 +103,8 @@ ruff check photosq tests scripts
 python -m pytest -q
 python -m build
 ```
+
+To run the optional live-model smoke test (requires the AI extras and warmed weights), install the development extras as above and run `python scripts/smoke_ai.py`. Add `--with-verify` after setting up the optional text encoder.
 
 The suite covers dates, parsing, ranking, duplicate/replacement handling, and the gallery and search endpoints. It exercises OCR, detection and vectors with stubbed inference, so normal CI does not download model weights. See [Ultralytics YOLOE](https://docs.ultralytics.com/models/yoloe), [OpenCLIP](https://github.com/mlfoundations/open_clip) and [RapidOCR](https://rapidai.github.io/RapidOCRDocs/main/en/) for model details.
 

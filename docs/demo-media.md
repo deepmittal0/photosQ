@@ -12,3 +12,5 @@ All sample photos are photorealistic, AI-generated illustrations prepared for ph
 | Red tram at night | 2025-11-08 | `tram` or `2025-11` |
 
 The walkthrough is a screen recording of the actual app running locally with the original four demo images. It shows the model-free browse, filename and date paths; it does not simulate AI output.
+
+The [AI search recording](photosq-ai-search.mp4) uses actual model output from the six-image demo index. It shows RapidOCR matching words printed in the scene and YOLOE highlighting a dog with its detected box.

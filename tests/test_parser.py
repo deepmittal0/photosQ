@@ -17,3 +17,9 @@ def test_time_of_day():
 
 def test_plain_object():
     assert parser.parse("forklifts")["objects"] == ["forklift"]
+
+
+def test_indefinite_article_does_not_disable_scene_search():
+    parsed = parser.parse("a mountain reflected in water")
+    assert parsed["count"] is None
+    assert parsed["objects"] == ["mountain"]
