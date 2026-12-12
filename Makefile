@@ -1,13 +1,15 @@
 .PHONY: install models index serve test lint
+PHOTOS ?= demo
 install:
-	pip install -e .
+	python -m pip install -e '.[dev]'
 models:
+	python -m pip install -e '.[ai]'
 	python scripts/download_models.py
 index:
-	photosq index $(DIR)
+	photosq index "$(PHOTOS)"
 serve:
 	photosq serve
 test:
-	pytest -q
+	python -m pytest -q
 lint:
-	ruff check photosq
+	ruff check photosq tests scripts

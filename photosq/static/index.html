@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111116">
+<title>photosQ · Find the photo you mean</title>
+<style>
+:root{color-scheme:dark;--bg:#111116;--surface:#1b1b23;--line:#31313e;--text:#f7f5ff;--muted:#b0aebf;--accent:#c9bcff;--button:#b8a4ff;--box:#dcff9f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button:disabled{cursor:default;opacity:.6}
+.shell{width:min(1120px,calc(100% - 48px));margin-inline:auto}.top{display:flex;justify-content:space-between;align-items:center;min-height:78px;gap:12px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:750;letter-spacing:-.07em}.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--button);color:#161125}.mark svg{width:19px;height:19px}.pill,.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted)}.pill::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;background:#c7e99e}
+.hero{position:relative;overflow:hidden;margin-top:24px;padding:clamp(22px,5vw,62px);border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse at 90% 8%,#38265d 0%,transparent 60%),linear-gradient(120deg,#20182f,#1a1923 68%)}.eyebrow{color:var(--accent);margin:0 0 10px}.hero h1{max-width:18ch;margin:0;font-size:clamp(32px,5.4vw,68px);line-height:1.02;letter-spacing:-.075em}.hero p:not(.eyebrow){color:#d1c9e4;margin:15px 0 24px}.search{display:flex;align-items:center;gap:9px;width:min(100%,690px);padding:6px 6px 6px 13px;background:#111118;border:1px solid #5a4b78;border-radius:13px}.search svg{flex:none;width:19px;height:19px;color:var(--accent)}.search input{min-width:0;flex:1;border:0;background:transparent;color:var(--text);padding:8px 4px;outline-offset:1px}.search input::placeholder{color:#a9a6bb}.submit{flex:none;padding:9px 15px;font-weight:750;border:0;border-radius:8px;background:var(--button);color:#201731}.examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}.examples span{color:#d1c9e4;font-size:12px}.chip,.secondary{color:var(--text);background:#252132;border:1px solid #594d70;border-radius:99px;padding:5px 10px;font-size:12px}.chip:hover,.secondary:hover{background:#40335a}
+.gallery{padding:32px 0 62px}.gallery-top{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-bottom:14px}.gallery-top h2{margin:0;font-size:clamp(23px,4vw,32px);letter-spacing:-.055em}.label{margin:0 0 4px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.status{margin:0 0 17px;color:var(--muted)}.status:empty{display:none}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:15px}.card{min-width:0;display:block;padding:0;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);color:var(--text);transition:border-color .15s,transform .15s}.card:hover{border-color:var(--accent);transform:translateY(-2px)}.preview{display:grid;place-items:center;margin:0;aspect-ratio:16/10;background:#0b0b10;overflow:hidden}.preview img{width:100%;height:100%;object-fit:cover;min-height:0}.card-info{display:block;padding:11px 13px}.filename,.date{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filename{font-weight:700}.date{font-size:12px;color:var(--muted)}.empty{padding:34px 22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}.empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:4px}code{color:var(--accent)}
+dialog{width:min(900px,calc(100% - 24px));max-height:calc(100% - 24px);padding:16px;border:1px solid #5a4b78;border-radius:16px;background:var(--surface);color:var(--text);overflow:auto}dialog::backdrop{background:#08080dcc}.detail-top{display:flex;gap:12px;align-items:start;justify-content:space-between}.detail-top h2{margin:0 0 9px;overflow-wrap:anywhere;font-size:20px}.close{padding:5px 12px}.canvas{position:relative;display:inline-block;max-width:100%;vertical-align:top;line-height:0}.canvas img{display:block;max-width:100%;max-height:62vh;width:auto;height:auto}.canvas svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;overflow:hidden}.legend{margin:10px 0 0;color:var(--box);font-size:13px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:530px){.shell{width:calc(100% - 28px)}.top{min-height:63px}.hero{margin-top:15px}.gallery{padding-top:23px}.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card-info{padding:8px}.filename{font-size:12px}.date{font-size:11px}.search{gap:5px;padding-left:7px}.submit{padding-inline:8px}}@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m6 16 4-5 3 3 2-2 3 4"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></svg></span>photosQ</div><span class="pill">Local gallery</span></header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<p class="eyebrow">Private photo search</p>
+<h1 id="hero-title">Find the photo you mean.</h1>
+<p>Search your own library by what you remember: a subject, a scene, a date, or words in the frame.</p>
+<form class="search" id="search-form" role="search">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="5.7"/><path d="m15 15 4 4"/></svg>
+<label for="query" class="sr">Search photos</label><input type="search" name="q" id="query" placeholder="A red tram at night" maxlength="160" autocomplete="off">
+<button class="submit" type="submit">Search</button>
+</form>
+<div class="examples"><span>Try</span><button class="chip" type="button" data-example="dog">Dog</button><button class="chip" type="button" data-example="2025-11">Nov 2025</button><button class="chip" type="button" data-example="&quot;NIGHT MARKET&quot;">“NIGHT MARKET”</button></div>
+</section>
+<section class="gallery" aria-labelledby="gallery-title">
+<div class="gallery-top"><div><p class="label">Your library</p><h2 id="gallery-title">All photos</h2></div><button id="browse" class="secondary" type="button" hidden>Browse all</button></div>
+<p id="status" class="status" role="status" aria-atomic="true"></p>
+<div id="results" class="results"></div>
+</section>
+</main>
+</div>
+<dialog id="detail" aria-labelledby="detail-title"><div class="detail-top"><h2 id="detail-title"></h2><form method="dialog"><button type="submit" class="secondary close" autofocus>Close</button></form></div><div id="detail-image" class="canvas"></div><p id="legend" class="legend"></p></dialog>
+<script>
+'use strict';
+const by = id => document.getElementById(id);
+const query = by('query'), listing = by('results'), status = by('status');
+const detail = by('detail'), frame = by('detail-image'), svgNS = 'http://www.w3.org/2000/svg';
+let request, opener;
+const el = (tag, className, text) => {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (text != null) item.textContent = text;
+  return item;
+};
+const photoURL = id => '/img/' + encodeURIComponent(String(id));
+const dateLabel = raw => {
+  const day = typeof raw === 'string' && raw.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  const date = day ? new Date(day + 'T00:00:00Z') : null;
+  return date && !Number.isNaN(+date)
+    ? new Intl.DateTimeFormat(undefined, {dateStyle: 'medium', timeZone: 'UTC'}).format(date)
+    : 'No capture date';
+};
+function validBoxes(rows) {
+  const clamp = n => Math.min(1, Math.max(0, n));
+  return (Array.isArray(rows) ? rows : []).flatMap(row => {
+    if (!row) return [];
+    const xy = [row.x1,row.y1,row.x2,row.y2];
+    if (!xy.every(Number.isFinite)) return [];
+    const [x1,y1,x2,y2] = xy.map(clamp);
+    return x2 > x1 && y2 > y1 ? [{x1,y1,x2,y2,label:String(row.label || 'Object')}] : [];
+  });
+}
+function showPhoto(photo, source) {
+  opener = source;
+  by('detail-title').textContent = photo.name || 'Photo';
+  const image = el('img');
+  image.alt = photo.name || 'Indexed photograph';
+  image.src = photoURL(photo.id);
+  const boxes = validBoxes(photo.boxes);
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('viewBox','0 0 1 1');
+  svg.setAttribute('preserveAspectRatio','none');
+  for (const {x1,y1,x2,y2} of boxes) {
+    const rect = document.createElementNS(svgNS,'rect');
+    for (const [name,value] of Object.entries({x:x1,y:y1,width:x2-x1,height:y2-y1,fill:'none',stroke:'#dcff9f','stroke-width':2,'vector-effect':'non-scaling-stroke'})) {
+      rect.setAttribute(name,String(value));
+    }
+    svg.append(rect);
+  }
+  const labels = [...new Set(boxes.map(box => box.label))];
+  by('legend').textContent = labels.length ? 'Outlined matches: ' + labels.join(', ') : '';
+  frame.replaceChildren(image,svg);
+  image.addEventListener('error', () => {
+    frame.replaceChildren(el('p','', 'Photo unavailable. It may have moved since indexing.'));
+    by('legend').textContent = '';
+  }, {once:true});
+  detail.showModal();
+}
+detail.addEventListener('close', () => {
+  frame.replaceChildren();
+  opener?.focus();
+});
+function card(photo) {
+  const button = el('button','card');
+  button.type = 'button';
+  const preview = el('span','preview');
+  const img = el('img');
+  img.alt = '';
+  img.loading = 'lazy';
+  img.addEventListener('error', () => preview.replaceChildren(el('span','date','Preview unavailable')), {once:true});
+  img.src = photoURL(photo.id);
+  preview.append(img);
+  const info = el('span','card-info');
+  info.append(el('span','filename',photo.name || 'Untitled photo'),el('span','date',dateLabel(photo.taken_at)));
+  button.append(preview,info);
+  button.addEventListener('click', () => showPhoto(photo,button));
+  return button;
+}
+function panel(title, message, command) {
+  const panel = el('div','empty');
+  panel.append(el('strong','',title),document.createTextNode(message));
+  if (command) {
+    panel.append(document.createElement('br'),el('code','',command));
+  }
+  listing.append(panel);
+}
+async function load(text = '') {
+  request?.abort();
+  const current = new AbortController();
+  request = current;
+  listing.replaceChildren();
+  listing.setAttribute('aria-busy','true');
+  by('browse').hidden = !text;
+  by('gallery-title').textContent = text ? 'Search results' : 'All photos';
+  status.textContent = text ? 'Searching your library…' : 'Loading your library…';
+  const params = new URLSearchParams({limit:'60'});
+  if (text) params.set('q',text);
+  try {
+    const response = await fetch((text ? '/search?' : '/assets?') + params, {signal:current.signal});
+    if (!response.ok) throw new Error('Request failed');
+    const data = await response.json();
+    if (request !== current) return;
+    if (!Array.isArray(data.results)) throw new Error('Unexpected response');
+    const rows = data.results;
+    if (rows.length) {
+      status.textContent = rows.length + (rows.length === 1 ? ' photo' : ' photos') + (text ? ' shown for “' + text + '”.' : ' shown.');
+      listing.append(...rows.map(card));
+    } else {
+      status.textContent = '';
+      if (text) panel('No matching photos','Try a shorter phrase or a different date.');
+      else panel('Your library is empty','Index a folder, then return to this page.','photosq index /path/to/photos');
+    }
+  } catch (error) {
+    if (request !== current || error.name === 'AbortError') return;
+    status.textContent = 'Could not load photos.';
+    panel('Gallery unavailable','Check that the photosQ server is running, then try again.');
+    const retry = el('button','secondary','Retry');
+    retry.type = 'button';
+    retry.addEventListener('click', () => load(text));
+    listing.firstElementChild.append(document.createElement('br'),retry);
+  } finally {
+    if (request === current) listing.removeAttribute('aria-busy');
+  }
+}
+by('search-form').addEventListener('submit', event => {
+  event.preventDefault();
+  load(query.value.trim());
+});
+document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+  query.value = button.dataset.example;
+  load(query.value);
+}));
+by('browse').addEventListener('click', () => {
+  query.value = '';
+  query.focus();
+  load();
+});
+load();
+</script>
+</body>
+</html>

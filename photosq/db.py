@@ -1,5 +1,7 @@
 import sqlite3
+
 import sqlite_vec
+
 from photosq.config import CFG
 
 SCHEMA = """
@@ -26,8 +28,9 @@ CREATE INDEX IF NOT EXISTS idx_det_asset ON detections(asset_id);
 CREATE VIRTUAL TABLE IF NOT EXISTS ocr USING fts5(text, asset_id UNINDEXED);
 """
 
+
 def connect(path: str | None = None) -> sqlite3.Connection:
-    db = sqlite3.connect(path or CFG.paths.db)
+    db = sqlite3.connect(path or CFG.paths.db, timeout=30)
     db.enable_load_extension(True)
     sqlite_vec.load(db)
     db.enable_load_extension(False)

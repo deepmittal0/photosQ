@@ -1,0 +1,10 @@
+services:
+  photosq:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - "${PHOTOSQ_PHOTOS:-./demo}:/photos:ro"
+      - "./data:/app/data"
+    environment:
+      PHOTOSQ_DB: /app/data/photosq.db

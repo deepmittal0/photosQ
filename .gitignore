@@ -10,3 +10,8 @@ data/
 dist/
 build/
 *.egg-info/
+*.db-shm
+*.db-wal
+.env
+.pytest_cache/
+.ruff_cache/
