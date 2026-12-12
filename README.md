@@ -11,6 +11,13 @@ A local photo gallery that lets you search by filename and capture date out of t
 
 <p align="center"><img src="docs/ui.png" width="960" alt="The running photosQ gallery showing four synthetic demo photos"></p>
 
+[**Watch the 11-second live walkthrough (MP4)**](docs/photosq-walkthrough.mp4) · [About the demo media](docs/demo-media.md)
+
+<details>
+<summary>Play the animated preview</summary>
+<p align="center"><img src="docs/photosq-preview.webp" width="800" alt="Actual app recording: browse photos, search by filename, filter by capture month, and open a photo."></p>
+</details>
+
 ## Run the demo
 
 Requires Python 3.11 or newer. No model downloads are needed for the demo.
@@ -25,7 +32,7 @@ photosq index demo
 photosq serve
 ```
 
-Open **http://127.0.0.1:8000**. Try `tram`, `2025-07`, or `2024-08-22`. The four included demo photos are synthetic and have fixed EXIF capture dates. Replace `demo` with your own folder when you’re ready. Indexing never changes the originals.
+Open **http://127.0.0.1:8000**. Try `tram`, `2025-07`, or `2024-08-22`. The six included demo photos are photorealistic, AI-generated examples with fixed EXIF capture dates. Replace `demo` with your own folder when you’re ready. Indexing never changes the originals.
 
 ## What can I search?
 
