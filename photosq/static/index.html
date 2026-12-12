@@ -11,47 +11,98 @@
 button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button:disabled{cursor:default;opacity:.6}
 .shell{width:min(1120px,calc(100% - 48px));margin-inline:auto}.top{display:flex;justify-content:space-between;align-items:center;min-height:78px;gap:12px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:750;letter-spacing:-.07em}.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--button);color:#161125}.mark svg{width:19px;height:19px}.pill,.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted)}.pill::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;background:#c7e99e}
 .hero{position:relative;overflow:hidden;margin-top:24px;padding:clamp(22px,5vw,62px);border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse at 90% 8%,#38265d 0%,transparent 60%),linear-gradient(120deg,#20182f,#1a1923 68%)}.eyebrow{color:var(--accent);margin:0 0 10px}.hero h1{max-width:18ch;margin:0;font-size:clamp(32px,5.4vw,68px);line-height:1.02;letter-spacing:-.075em}.hero p:not(.eyebrow){color:#d1c9e4;margin:15px 0 24px}.search{display:flex;align-items:center;gap:9px;width:min(100%,690px);padding:6px 6px 6px 13px;background:#111118;border:1px solid #5a4b78;border-radius:13px}.search svg{flex:none;width:19px;height:19px;color:var(--accent)}.search input{min-width:0;flex:1;border:0;background:transparent;color:var(--text);padding:8px 4px;outline-offset:1px}.search input::placeholder{color:#a9a6bb}.submit{flex:none;padding:9px 15px;font-weight:750;border:0;border-radius:8px;background:var(--button);color:#201731}.examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}.examples span{color:#d1c9e4;font-size:12px}.chip,.secondary{color:var(--text);background:#252132;border:1px solid #594d70;border-radius:99px;padding:5px 10px;font-size:12px}.chip:hover,.secondary:hover{background:#40335a}
-.gallery{padding:32px 0 62px}.gallery-top{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-bottom:14px}.gallery-top h2{margin:0;font-size:clamp(23px,4vw,32px);letter-spacing:-.055em}.label{margin:0 0 4px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.status{margin:0 0 17px;color:var(--muted)}.status:empty{display:none}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:15px}.card{min-width:0;display:block;padding:0;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);color:var(--text);transition:border-color .15s,transform .15s}.card:hover{border-color:var(--accent);transform:translateY(-2px)}.preview{display:grid;place-items:center;margin:0;aspect-ratio:16/10;background:#0b0b10;overflow:hidden}.preview img{width:100%;height:100%;object-fit:cover;min-height:0}.card-info{display:block;padding:11px 13px}.filename,.date{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filename{font-weight:700}.date{font-size:12px;color:var(--muted)}.empty{padding:34px 22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}.empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:4px}code{color:var(--accent)}
+.skip{position:fixed;top:10px;left:12px;z-index:2;padding:8px 14px;background:var(--surface);color:var(--text);border-radius:8px;transform:translateY(-200%)}.skip:focus{transform:none}.index-info{margin-top:17px;max-width:690px;font-size:13px;color:#d1c9e4}.index-info summary{width:fit-content;cursor:pointer;color:var(--accent);font-weight:650}.index-info summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.index-info ul{padding-left:1.25em;margin-bottom:0}.index-info li+li{margin-top:3px}.notes{padding:10px 14px;background:#2c2430;border:1px solid #5c4961;border-radius:10px;color:#f1daef;margin:0 0 16px;font-size:13px}.notes ul{padding-left:18px;margin:0}.interpreted{margin:0 0 17px;color:var(--muted);font-size:13px}.evidence{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.evidence span{display:inline-block;padding:2px 7px;font-size:11px;border:1px solid #574970;color:var(--accent);border-radius:99px;background:#252132}.next-page{text-align:center;margin-top:20px}.next-page button{padding:7px 15px}.detail-meta{margin:10px 0 0;color:var(--muted);font-size:13px}.detail-meta:empty,.legend:empty{display:none}.detail-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px}.pager{display:flex;gap:8px}.pager[hidden]{display:none}.pager button{min-width:36px;min-height:34px}.card:focus-visible{outline-offset:1px}.gallery{padding:32px 0 62px}.gallery-top{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-bottom:14px}.gallery-top h2{margin:0;font-size:clamp(23px,4vw,32px);letter-spacing:-.055em}.label{margin:0 0 4px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.status{margin:0 0 17px;color:var(--muted)}.status:empty{display:none}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:15px}.card{min-width:0;display:block;padding:0;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);color:var(--text);transition:border-color .15s,transform .15s}.card:hover{border-color:var(--accent);transform:translateY(-2px)}.preview{display:grid;place-items:center;margin:0;aspect-ratio:16/10;background:#0b0b10;overflow:hidden}.preview img{width:100%;height:100%;object-fit:cover;min-height:0}.card-info{display:block;padding:11px 13px}.filename,.date{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filename{font-weight:700}.date{font-size:12px;color:var(--muted)}.empty{padding:34px 22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}.empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:4px}code{color:var(--accent)}
 dialog{width:min(900px,calc(100% - 24px));max-height:calc(100% - 24px);padding:16px;border:1px solid #5a4b78;border-radius:16px;background:var(--surface);color:var(--text);overflow:auto}dialog::backdrop{background:#08080dcc}.detail-top{display:flex;gap:12px;align-items:start;justify-content:space-between}.detail-top h2{margin:0 0 9px;overflow-wrap:anywhere;font-size:20px}.close{padding:5px 12px}.canvas{position:relative;display:inline-block;max-width:100%;vertical-align:top;line-height:0}.canvas img{display:block;max-width:100%;max-height:62vh;width:auto;height:auto}.canvas svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;overflow:hidden}.legend{margin:10px 0 0;color:var(--box);font-size:13px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:530px){.shell{width:calc(100% - 28px)}.top{min-height:63px}.hero{margin-top:15px}.gallery{padding-top:23px}.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card-info{padding:8px}.filename{font-size:12px}.date{font-size:11px}.search{gap:5px;padding-left:7px}.submit{padding-inline:8px}}@media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to search</a>
 <div class="shell">
 <header class="top"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m6 16 4-5 3 3 2-2 3 4"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></svg></span>photosQ</div><span class="pill">Local gallery</span></header>
-<main>
+<main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
 <p class="eyebrow">Private photo search</p>
 <h1 id="hero-title">Find the photo you mean.</h1>
-<p>Search your own library by what you remember: a subject, a scene, a date, or words in the frame.</p>
+<p>Start with a filename or capture date. With an AI index, you can also find subjects, scenes, and words in the frame.</p>
 <form class="search" id="search-form" role="search">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="5.7"/><path d="m15 15 4 4"/></svg>
-<label for="query" class="sr">Search photos</label><input type="search" name="q" id="query" placeholder="A red tram at night" maxlength="160" autocomplete="off">
+<label for="query" class="sr">Search photos</label><input type="search" name="q" id="query" placeholder="What do you remember?" maxlength="160" autocomplete="off">
 <button class="submit" type="submit">Search</button>
 </form>
 <div class="examples"><span>Try</span><button class="chip" type="button" data-example="dog">Dog</button><button class="chip" type="button" data-example="2025-11">Nov 2025</button><button class="chip" type="button" data-example="&quot;NIGHT MARKET&quot;">“NIGHT MARKET”</button></div>
+<details class="index-info">
+<summary>Search capabilities <span id="mode-label" aria-live="polite"></span></summary>
+<ul id="capabilities"><li>Checking the local index…</li></ul>
+</details>
 </section>
 <section class="gallery" aria-labelledby="gallery-title">
 <div class="gallery-top"><div><p class="label">Your library</p><h2 id="gallery-title">All photos</h2></div><button id="browse" class="secondary" type="button" hidden>Browse all</button></div>
 <p id="status" class="status" role="status" aria-atomic="true"></p>
+<p id="interpreted" class="interpreted" hidden></p>
+<div id="warnings" class="notes" role="status" hidden></div>
 <div id="results" class="results"></div>
+<div class="next-page"><button id="load-more" class="secondary" type="button" hidden>Load more photos</button></div>
 </section>
 </main>
 </div>
-<dialog id="detail" aria-labelledby="detail-title"><div class="detail-top"><h2 id="detail-title"></h2><form method="dialog"><button type="submit" class="secondary close" autofocus>Close</button></form></div><div id="detail-image" class="canvas"></div><p id="legend" class="legend"></p></dialog>
+<dialog id="detail" aria-labelledby="detail-title"><div class="detail-top"><h2 id="detail-title"></h2><form method="dialog"><button type="submit" class="secondary close" autofocus>Close</button></form></div><div id="detail-image" class="canvas"></div><div class="detail-foot"><div><p id="legend" class="legend"></p><p id="detail-meta" class="detail-meta"></p></div><div id="viewer-pager" class="pager" hidden><button id="prev-photo" class="secondary" type="button" aria-label="Previous photo" aria-keyshortcuts="ArrowLeft">←</button><button id="next-photo" class="secondary" type="button" aria-label="Next photo" aria-keyshortcuts="ArrowRight">→</button></div></div></dialog>
 <script>
 'use strict';
 const by = id => document.getElementById(id);
 const query = by('query'), listing = by('results'), status = by('status');
 const detail = by('detail'), frame = by('detail-image'), svgNS = 'http://www.w3.org/2000/svg';
-let request, opener;
+const more = by('load-more'), warnings = by('warnings'), interpreted = by('interpreted');
+const pageSize = 60;
+let request, opener, galleryRows = [], nextOffset = null, viewerIndex = -1, total = null;
 const el = (tag, className, text) => {
   const item = document.createElement(tag);
   if (className) item.className = className;
   if (text != null) item.textContent = text;
   return item;
 };
-const photoURL = id => '/img/' + encodeURIComponent(String(id));
+const photoURL = (id, thumb = false) => '/img/' + encodeURIComponent(String(id)) + (thumb ? '?size=thumb' : '');
+const plural = (n, unit) => n + ' ' + unit + (n === 1 ? '' : 's');
+const signalNames = {filename:'Filename',date:'Capture date',time:'Time of day',text:'Text in photo',verified:'Prompt-verified object',object:'Object detection',scene:'Visual similarity'};
+function evidence(photo) {
+  const hits = photo.matched;
+  if (!hits || typeof hits !== 'object') return [];
+  return Object.entries(signalNames).flatMap(([key,label]) => {
+    if (!(Number(hits[key]) > 0) || (key === 'object' && hits.verified)) return [];
+    return [key === 'object' && Number.isInteger(hits.count) && hits.count > 0
+      ? plural(hits.count, 'detected object') : label];
+  });
+}
+async function capabilityStatus() {
+  const target = by('capabilities'), label = by('mode-label');
+  try {
+    const response = await fetch('/stats');
+    if (!response.ok) throw new Error('Stats unavailable');
+    const data = await response.json();
+    total = Number.isInteger(data.assets) && data.assets >= 0 ? data.assets : null;
+    const lines = ['Filenames and indexed capture dates are searchable without an AI model.'];
+    lines.push(data.detections > 0 ? 'Object detection: ' + plural(data.detections, 'stored detection') + ' available.'
+      : 'Object detection: no detections in the index yet.');
+    lines.push(data.ocr > 0 ? 'Text in images: ' + plural(data.ocr, 'photo') + ' with recognized text. Quoted phrases search this text.'
+      : 'Text in images: no recognized text in the index yet.');
+    lines.push(data.ai && data.vec_assets > 0 ? 'Visual similarity: on, using ' + plural(data.vec_assets, 'indexed photo') + '.'
+      : !data.ai && data.vec_assets > 0 ? 'Visual similarity: off. Start the server with photosq serve --ai to use indexed visual data.'
+      : 'Visual similarity: no indexed visual data yet. Index with photosq index --ai, then serve with --ai.');
+    target.replaceChildren(...lines.map(line => el('li','',line)));
+    label.textContent = data.ai && data.vec_assets > 0 ? '· Visual search on'
+      : data.detections > 0 || data.ocr > 0 ? '· Indexed AI matches'
+      : total ? '· Basic search' : '· Empty index';
+    if (!by('browse').hidden || listing.hasAttribute('aria-busy') || !galleryRows.length) return;
+    status.textContent = browseSummary();
+  } catch {
+    label.textContent = '· Status unavailable';
+    target.replaceChildren(el('li','','Search status could not be checked. Try a search anyway.'));
+  }
+}
+function browseSummary() {
+  return plural(galleryRows.length,'photo') + ' shown' + (total !== null && total !== galleryRows.length
+    ? ' of ' + total + ' indexed' : '') + '.';
+}
 const dateLabel = raw => {
   const day = typeof raw === 'string' && raw.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
   const date = day ? new Date(day + 'T00:00:00Z') : null;
@@ -71,10 +122,15 @@ function validBoxes(rows) {
 }
 function showPhoto(photo, source) {
   opener = source;
+  viewerIndex = galleryRows.indexOf(photo);
+  renderViewer(photo);
+  detail.showModal();
+}
+function renderViewer(photo) {
   by('detail-title').textContent = photo.name || 'Photo';
   const image = el('img');
   image.alt = photo.name || 'Indexed photograph';
-  image.src = photoURL(photo.id);
+
   const boxes = validBoxes(photo.boxes);
   const svg = document.createElementNS(svgNS, 'svg');
   svg.setAttribute('aria-hidden','true');
@@ -89,16 +145,39 @@ function showPhoto(photo, source) {
   }
   const labels = [...new Set(boxes.map(box => box.label))];
   by('legend').textContent = labels.length ? 'Outlined matches: ' + labels.join(', ') : '';
+  const reasons = evidence(photo);
+  by('detail-meta').textContent = dateLabel(photo.taken_at) + (reasons.length ? ' · ' + reasons.join(' · ') : '');
+  by('viewer-pager').hidden = galleryRows.length < 2;
+  by('prev-photo').disabled = viewerIndex <= 0;
+  by('next-photo').disabled = viewerIndex < 0 || viewerIndex >= galleryRows.length - 1;
   frame.replaceChildren(image,svg);
   image.addEventListener('error', () => {
+    if (!frame.contains(image)) return;
     frame.replaceChildren(el('p','', 'Photo unavailable. It may have moved since indexing.'));
     by('legend').textContent = '';
   }, {once:true});
-  detail.showModal();
+  image.src = photoURL(photo.id);
 }
+function navigateViewer(change) {
+  const target = viewerIndex + change;
+  if (!galleryRows[target] || target < 0) return;
+  viewerIndex = target;
+  renderViewer(galleryRows[viewerIndex]);
+  if (document.activeElement === detail || document.activeElement === document.body || document.activeElement?.disabled) {
+    detail.querySelector('.close').focus();
+  }
+}
+by('prev-photo').addEventListener('click', () => navigateViewer(-1));
+by('next-photo').addEventListener('click', () => navigateViewer(1));
+detail.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  navigateViewer(event.key === 'ArrowLeft' ? -1 : 1);
+});
 detail.addEventListener('close', () => {
   frame.replaceChildren();
-  opener?.focus();
+  if (opener?.isConnected) opener.focus();
+  else query.focus();
 });
 function card(photo) {
   const button = el('button','card');
@@ -108,10 +187,16 @@ function card(photo) {
   img.alt = '';
   img.loading = 'lazy';
   img.addEventListener('error', () => preview.replaceChildren(el('span','date','Preview unavailable')), {once:true});
-  img.src = photoURL(photo.id);
+  img.src = photoURL(photo.id, true);
   preview.append(img);
   const info = el('span','card-info');
   info.append(el('span','filename',photo.name || 'Untitled photo'),el('span','date',dateLabel(photo.taken_at)));
+  const reasons = evidence(photo);
+  if (reasons.length) {
+    const badges = el('span','evidence');
+    badges.append(...reasons.map(label => el('span','',label)));
+    info.append(badges);
+  }
   button.append(preview,info);
   button.addEventListener('click', () => showPhoto(photo,button));
   return button;
@@ -124,44 +209,107 @@ function panel(title, message, command) {
   }
   listing.append(panel);
 }
-async function load(text = '') {
+function showSearchContext(data) {
+  const messages = Array.isArray(data.warnings) ? data.warnings.filter(value => typeof value === 'string' && value.trim()) : [];
+  warnings.hidden = messages.length === 0;
+  if (messages.length) {
+    const list = el('ul');
+    list.append(...messages.map(message => el('li','',message)));
+    warnings.replaceChildren(list);
+  }
+  const filters = data.filters || {};
+  const details = [];
+  if (Array.isArray(filters.date_range) && filters.date_range.length === 2 && filters.date_range.every(value => typeof value === 'string')) {
+    details.push(filters.date_range[0] === filters.date_range[1] ? 'Captured ' + dateLabel(filters.date_range[0])
+      : 'Captured ' + dateLabel(filters.date_range[0]) + ' to ' + dateLabel(filters.date_range[1]));
+  }
+  if (filters.quoted) details.push('Quoted words are searched in recognized image text');
+  if (Number.isInteger(filters.count) && Array.isArray(filters.objects) && typeof filters.objects[0] === 'string') {
+    details.push('Exact object count: ' + filters.count + ' × ' + filters.objects[0]);
+  }
+  interpreted.hidden = details.length === 0;
+  interpreted.textContent = details.join(' · ');
+}
+async function load(text = '', append = false) {
+  if (append && (nextOffset === null || listing.hasAttribute('aria-busy'))) return;
   request?.abort();
   const current = new AbortController();
   request = current;
-  listing.replaceChildren();
+  const offset = append ? nextOffset : 0;
+  const moreHadFocus = document.activeElement === more;
+  if (!append) {
+    listing.replaceChildren();
+    galleryRows = [];
+    nextOffset = null;
+    more.hidden = true;
+    warnings.hidden = true;
+    warnings.replaceChildren();
+    interpreted.hidden = true;
+    interpreted.textContent = '';
+    by('browse').hidden = !text;
+    by('gallery-title').textContent = text ? 'Search results' : 'All photos';
+  }
   listing.setAttribute('aria-busy','true');
-  by('browse').hidden = !text;
-  by('gallery-title').textContent = text ? 'Search results' : 'All photos';
-  status.textContent = text ? 'Searching your library…' : 'Loading your library…';
-  const params = new URLSearchParams({limit:'60'});
+  more.disabled = append;
+  more.textContent = append ? 'Loading…' : 'Load more photos';
+  status.textContent = text ? 'Searching your library…' : append ? 'Loading more photos…' : 'Loading your library…';
+  const params = new URLSearchParams({limit:String(pageSize)});
   if (text) params.set('q',text);
+  else if (append) params.set('offset',String(offset));
   try {
     const response = await fetch((text ? '/search?' : '/assets?') + params, {signal:current.signal});
     if (!response.ok) throw new Error('Request failed');
     const data = await response.json();
     if (request !== current) return;
     if (!Array.isArray(data.results)) throw new Error('Unexpected response');
-    const rows = data.results;
+    const previous = new Set(galleryRows.map(photo => photo.id));
+    const rows = data.results.filter(photo => photo && Number.isInteger(photo.id) && !previous.has(photo.id));
+    if (text) showSearchContext(data);
+    nextOffset = !text && Number.isInteger(data.next_offset) && data.next_offset > offset ? data.next_offset : null;
+    more.hidden = nextOffset === null;
     if (rows.length) {
-      status.textContent = rows.length + (rows.length === 1 ? ' photo' : ' photos') + (text ? ' shown for “' + text + '”.' : ' shown.');
-      listing.append(...rows.map(card));
+      listing.querySelector('.empty')?.remove();
+      galleryRows.push(...rows);
+      const cards = rows.map(card);
+      listing.append(...cards);
+      if (append && moreHadFocus && (document.activeElement === more || document.activeElement === document.body)) {
+        cards[0].focus();
+      }
+    }
+    if (text) {
+      status.textContent = galleryRows.length ? plural(galleryRows.length,'photo') + ' shown for “' + text + '”.' : 'No photos matched.';
+      if (!galleryRows.length) panel('No matching photos','Try a shorter phrase or a different date.');
+    } else if (galleryRows.length) {
+      status.textContent = browseSummary();
     } else {
       status.textContent = '';
-      if (text) panel('No matching photos','Try a shorter phrase or a different date.');
-      else panel('Your library is empty','Index a folder, then return to this page.','photosq index /path/to/photos');
+      if (!listing.childElementCount) {
+        if (nextOffset !== null) panel('No photos on this page','Some indexed files may have moved. Load more to see the next page.');
+        else panel('Your library is empty','Index a folder, then return to this page.','photosq index /path/to/photos');
+      }
     }
   } catch (error) {
     if (request !== current || error.name === 'AbortError') return;
-    status.textContent = 'Could not load photos.';
-    panel('Gallery unavailable','Check that the photosQ server is running, then try again.');
-    const retry = el('button','secondary','Retry');
-    retry.type = 'button';
-    retry.addEventListener('click', () => load(text));
-    listing.firstElementChild.append(document.createElement('br'),retry);
+    if (append) {
+      status.textContent = 'Could not load more photos. Your current photos are still shown.';
+      more.textContent = 'Retry loading more';
+    } else {
+      status.textContent = 'Could not load photos.';
+      panel('Gallery unavailable','Check that the photosQ server is running, then try again.');
+      const retry = el('button','secondary','Retry');
+      retry.type = 'button';
+      retry.addEventListener('click', () => load(text));
+      listing.firstElementChild.append(document.createElement('br'),retry);
+    }
   } finally {
-    if (request === current) listing.removeAttribute('aria-busy');
+    if (request === current) {
+      listing.removeAttribute('aria-busy');
+      more.disabled = false;
+      if (more.textContent === 'Loading…') more.textContent = 'Load more photos';
+    }
   }
 }
+more.addEventListener('click', () => load('',true));
 by('search-form').addEventListener('submit', event => {
   event.preventDefault();
   load(query.value.trim());
@@ -176,6 +324,7 @@ by('browse').addEventListener('click', () => {
   load();
 });
 load();
+capabilityStatus();
 </script>
 </body>
 </html>

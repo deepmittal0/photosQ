@@ -37,7 +37,7 @@ def main():
 
         uvicorn.run(create_app(ai=args.ai), host=args.host, port=args.port)
     else:
-        from photosq.db import connect
+        from photosq.db import connect, embedding_compatible
         from photosq.search import parser, ranker, retriever
 
         with closing(connect()) as db:
@@ -49,6 +49,10 @@ def main():
                     )
                 )
             else:
+                if (args.ai or args.verify) and not embedding_compatible(db):
+                    cli.error(
+                        "This index uses a different embedding model; set PHOTOSQ_DB to a new database."
+                    )
                 results = ranker.rank(
                     retriever.search(
                         db, parser.parse(args.text), verify=args.verify, semantic=args.ai or args.verify

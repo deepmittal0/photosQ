@@ -54,37 +54,47 @@ def singular(w: str) -> str:
 
 def parse(q: str) -> dict:
     raw = q.strip()
-    low = raw.lower()
-    quoted = re.findall(r'"([^"]+)"', raw)
+    low = raw.casefold()
+    quoted = [part.strip() for part in re.findall(r'"([^"]+)"', raw) if part.strip()]
     unquoted = re.sub(r'"[^"]+"', " ", low)
     date_range = dates.extract(unquoted)
     subject = dates.without_dates(unquoted) if date_range else unquoted
+    # "night market" is a subject; "at night" and a standalone "night" are time filters.
+    hour_range = next(
+        (
+            rng
+            for word, rng in _TIME_WORDS.items()
+            if subject.strip() == word
+            or re.search(rf"\b(?:at|in|during|this)\s+(?:the\s+)?{word}\b", subject)
+        ),
+        None,
+    )
+    filter_tokens = _TIME_WORDS if hour_range else ()
 
     count, objects = None, []
     m = re.search(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+([a-z]+)\b", subject)
-    if m and m.group(2) not in _STOP and m.group(2) not in dates.MONTHS and m.group(2) not in _TIME_WORDS:
+    if m and m.group(2) not in _STOP and m.group(2) not in dates.MONTHS and m.group(2) not in filter_tokens:
         tok = m.group(1)
         count = _NUM.get(tok) or (int(tok) if tok.isdigit() else None)
         objects.append(singular(m.group(2)))
     if not objects:
         # first non-stopword noun-ish token becomes the object candidate
         for w in re.findall(r"[a-z]+", subject):
-            if w not in _STOP and w not in dates.MONTHS and w not in _TIME_WORDS and len(w) > 2:
+            if w not in _STOP and w not in dates.MONTHS and w not in filter_tokens and len(w) > 2:
                 objects.append(singular(w))
                 break
 
     if not count and subject.strip() and len(subject.split()) <= 3:
         phrase = " ".join(singular(w) for w in subject.split())
-        if phrase not in objects and not any(w in _STOP or w in _TIME_WORDS for w in subject.split()):
+        if phrase not in objects and not any(w in _STOP or w in filter_tokens for w in subject.split()):
             objects.insert(0, phrase)
-    hour_range = next((rng for w, rng in _TIME_WORDS.items() if re.search(rf"\b{w}\b", unquoted)), None)
     keywords = [
-        w for w in re.findall(r"[\w]+", subject) if w not in _STOP and w not in _TIME_WORDS and len(w) > 1
+        w for w in re.findall(r"[^\W_]+", subject) if w not in _STOP and w not in filter_tokens and len(w) > 1
     ]
 
     return {
         "raw": raw,
-        "scene_query": raw,
+        "scene_query": " ".join(subject.split()),
         "objects": objects,
         "count": count,
         "ocr_terms": quoted or keywords,

@@ -32,7 +32,7 @@ photosq index demo
 photosq serve
 ```
 
-Open **http://127.0.0.1:8000**. Try `tram`, `2025-07`, or `2024-08-22`. The six included demo photos are photorealistic, AI-generated examples with fixed EXIF capture dates. Replace `demo` with your own folder when you’re ready. Indexing never changes the originals.
+Open **http://127.0.0.1:8000**. Try `tram`, `2025-07`, or `2024-08-22`. The six included demo photos are photorealistic, AI-generated examples with fixed EXIF capture dates. Replace `demo` with your own folder when you’re ready. Indexing never changes the originals. Repeat scans skip unchanged files without reopening their image data.
 
 ## What can I search?
 
@@ -94,6 +94,12 @@ docker compose exec photosq photosq index /photos
 ```
 
 Compose uses the model-free demo by default. To index your own folder, set `PHOTOSQ_PHOTOS` before running Compose; it mounts the folder read-only. The development server defaults to localhost, and the Docker port is likewise published only on localhost. Do not expose this server publicly: it has no sign-in and can serve images from its index. Keep your database private; it contains local paths and may include EXIF camera and GPS data.
+
+## Under the hood
+
+The gallery displays which signals matched each result and which search modes are available. Filename lookup uses SQLite full-text indexing, and capture dates constrain the candidate pool before visual ranking. Browse loads more results as requested and uses smaller thumbnails until you open a photo.
+
+See the [engineering review](docs/engineering-review.md) for tradeoffs, regression checks, the repeat-index benchmark, and what is still missing for very large photo libraries.
 
 ## Development
 
